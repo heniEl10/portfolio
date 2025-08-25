@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   experimental: {
     mdxRs: true,
   },
+  outputFileTracingRoot: __dirname,
   images: {
     remotePatterns: [
       {

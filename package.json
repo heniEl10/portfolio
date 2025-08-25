@@ -6,7 +6,7 @@
   "author": "Hani El Khalfi <elkhalfihani10@gmail.com>",
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint"
   },
