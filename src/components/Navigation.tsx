@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { Menu, X, Sun, Moon, Github, Linkedin, Mail } from "lucide-react";
-import Image from "next/image";
 
 const navigation = [
   { name: "Home", href: "/" },
@@ -40,31 +39,9 @@ export function Navigation() {
         <div className="flex justify-between h-16">
           <div className="flex items-center">
             <Link href="/" className="flex items-center">
-              {theme === "dark" ? (
-                <Image
-                  src="/images/han1-logo-dark.png"
-                  alt="Hani El Khalfi Logo Dark"
-                  width={192}
-                  height={64}
-                  className="h-16 w-auto"
-                />
-              ) : theme === "light" ? (
-                <Image
-                  src="/images/han1-logo-light.png"
-                  alt="Hani El Khalfi Logo Light"
-                  width={192}
-                  height={64}
-                  className="h-16 w-auto"
-                />
-              ) : (
-                <Image
-                  src="/images/han1-logo-light.png"
-                  alt="Hani El Khalfi Logo Light"
-                  width={192}
-                  height={64}
-                  className="h-16 w-auto"
-                />
-              )}
+              <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                Hani El Khalfi
+              </span>
             </Link>
           </div>
 
