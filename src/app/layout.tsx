@@ -62,7 +62,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${montserrat.variable}`}>
       <head>
-        <ThemeScript />
         <link rel="icon" type="image/x-icon" href="/images/avatar.jpg" />
         <link rel="shortcut icon" type="image/x-icon" href="/images/avatar.jpg" />
         <link rel="apple-touch-icon" href="/images/avatar.jpg" />
@@ -70,6 +69,7 @@ export default function RootLayout({
       <body
         className="font-sans antialiased min-h-screen bg-background text-foreground"
       >
+        <ThemeScript />
         <ThemeProvider>
           <div className="flex flex-col min-h-screen">
             <Navigation />
