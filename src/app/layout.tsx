@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
+import { ThemeProvider } from "./providers";
+import { ThemeScript } from "./theme-script";
+import { inter, montserrat } from "./fonts";
 
 export const metadata: Metadata = {
   title: "Hani El Khalfi - Full-Stack Developer & Data Scientist",
@@ -58,8 +60,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${montserrat.variable}`}>
       <head>
+        <ThemeScript />
         <link rel="icon" type="image/x-icon" href="/images/avatar.jpg" />
         <link rel="shortcut icon" type="image/x-icon" href="/images/avatar.jpg" />
         <link rel="apple-touch-icon" href="/images/avatar.jpg" />
@@ -67,12 +70,7 @@ export default function RootLayout({
       <body
         className="font-sans antialiased min-h-screen bg-background text-foreground"
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
+        <ThemeProvider>
           <div className="flex flex-col min-h-screen">
             <Navigation />
             <main className="flex-1">
