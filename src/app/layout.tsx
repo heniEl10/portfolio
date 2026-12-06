@@ -6,35 +6,42 @@ import "./globals.css";
 import { ThemeProvider } from "./providers";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
-import { profile } from "@/content/site";
+import { getContent, person } from "@/content/site";
 
-const description =
-  "Backend engineer building payment and fintech APIs: bill payments, mobile top-ups, ledgers and reconciliation. Node.js, Fastify, PostgreSQL.";
+const { profile } = getContent("en");
 
 export const metadata: Metadata = {
-  metadataBase: new URL(profile.site),
-  title: { default: `${profile.name} · Backend Engineer`, template: `%s · ${profile.name}` },
-  description,
-  authors: [{ name: profile.name, url: profile.github }],
-  keywords: ["Hani El Khalfi", "Backend Engineer", "Fintech", "Payments API", "Node.js", "Fastify", "PostgreSQL", "Casablanca"],
+  metadataBase: new URL(person.site),
+  title: { default: profile.metaTitle, template: `%s · ${person.name}` },
+  description: profile.metaDescription,
+  authors: [{ name: person.name, url: person.github }],
+  keywords: ["Hani El Khalfi", "Backend Engineer", "Fintech", "Payments API", "Node.js", "Fastify", "PostgreSQL", "Casablanca", "Morocco"],
   icons: { icon: "/images/avatar.jpg", apple: "/images/avatar.jpg" },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "/",
-    siteName: profile.name,
-    title: `${profile.name} · Backend Engineer`,
-    description,
-    images: [{ url: "/images/IMG_4054.jpg", alt: profile.name }],
-  },
-  twitter: { card: "summary_large_image", title: `${profile.name} · Backend Engineer`, description },
+  twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
+};
+
+// Structured data so search engines know this is Hani's personal page.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: person.name,
+  jobTitle: "Backend Engineer",
+  url: person.site,
+  image: `${person.site}${person.photo}`,
+  email: `mailto:${person.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "Casablanca", addressCountry: "MA" },
+  worksFor: { "@type": "Organization", name: "Woliz" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Faculty of Sciences and Techniques, Fez" },
+  knowsAbout: ["Payments APIs", "Fintech", "Node.js", "Fastify", "PostgreSQL", "Vue.js", "Machine Learning", "Speech Recognition"],
+  sameAs: [person.github, person.linkedin],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="min-h-screen bg-paper font-sans text-ink antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         <ThemeProvider>
           <div className="flex min-h-screen flex-col">
             <Navigation />

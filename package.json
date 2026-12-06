@@ -5,7 +5,7 @@
   "description": "Portfolio website for Hani El Khalfi - Full-Stack Developer & Data Scientist",
   "author": "Hani El Khalfi <elkhalfihani10@gmail.com>",
   "scripts": {
-    "dev": "next dev --turbopack",
+    "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
@@ -15,19 +15,18 @@
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/newsreader": "^5.3.1",
     "lucide-react": "^0.540.0",
-    "next": "15.5",
+    "next": "^16.4.6",
     "next-themes": "^0.4.6",
-    "react": "19.1",
-    "react-dom": "19.1"
+    "react": "^19.2.9",
+    "react-dom": "^19.2.9"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "eslint": "^9",
-    "eslint-config-next": "15.5",
+    "eslint-config-next": "^16.4.6",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
