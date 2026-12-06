@@ -1,182 +1,47 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTheme } from "next-themes";
-import { Menu, X, Sun, Moon, Github, Linkedin, Mail } from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle";
+import { profile } from "@/content/site";
 
-const navigation = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
-  { name: "Work", href: "/work" },
-  { name: "Contact", href: "/contact" },
+const links = [
+  { href: "/#work", label: "Work" },
+  { href: "/#experience", label: "Experience", desktopOnly: true },
+  { href: "/about", label: "About" },
 ];
 
 export function Navigation() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
-  const { theme, setTheme } = useTheme();
-
-  // Prevent hydration mismatch
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  // Debug theme state
-  useEffect(() => {
-    console.log("Current theme:", theme);
-  }, [theme]);
-
-  if (!mounted) {
-    return null;
-  }
-
   return (
-    <nav className="border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
-          <div className="flex items-center">
-            <Link href="/" className="flex items-center">
-              <span className="text-2xl font-bold text-foreground hover:text-primary transition-colors">
-                Hani El Khalfi
-              </span>
-            </Link>
-          </div>
-
-          {/* Desktop navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className={`px-3 py-2 text-sm font-medium transition-colors hover:text-primary ${
-                  pathname === item.href
-                    ? "text-primary border-b-2 border-primary"
-                    : "text-muted-foreground"
-                }`}
-              >
-                {item.name}
-              </Link>
-            ))}
-            
-            {/* Social links */}
-            <div className="flex items-center space-x-2 ml-4 border-l border-border pl-4">
-              <a
-                href="https://github.com/heniEl10"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 text-muted-foreground hover:text-primary transition-colors"
-              >
-                <Github size={18} />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/elkhalfihani"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 text-muted-foreground hover:text-primary transition-colors"
-              >
-                <Linkedin size={18} />
-              </a>
-              <a
-                href="mailto:elkhalfihani10@gmail.com"
-                className="p-2 text-muted-foreground hover:text-primary transition-colors"
-              >
-                <Mail size={18} />
-              </a>
-            </div>
-            
-            {/* Dark mode button - positioned at the end */}
-            <div className="ml-4 border-l border-border pl-4">
-              <button
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className="p-2 text-muted-foreground hover:text-primary transition-colors cursor-pointer"
-                aria-label="Toggle dark mode"
-              >
-                {theme === "dark" ? (
-                  <Sun size={18} className="transition-all" />
-                ) : (
-                  <Moon size={18} className="transition-all" />
-                )}
-              </button>
-            </div>
-          </div>
-
-          {/* Mobile menu button */}
-          <div className="md:hidden flex items-center">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="p-2 text-muted-foreground hover:text-primary transition-colors"
+    <header className="sticky top-0 z-40 border-b border-rule bg-paper/85 backdrop-blur">
+      <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:px-8">
+        <Link href="/" className="font-serif text-lg font-medium tracking-tight">
+          Hani El Khalfi
+        </Link>
+        <div className="flex items-center gap-1 sm:gap-2">
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={`rounded-md px-2 py-1.5 text-sm transition-colors hover:text-ink sm:px-2.5 ${
+                pathname === l.href ? "text-ink" : "text-muted"
+              } ${"desktopOnly" in l ? "hidden sm:inline-block" : ""}`}
             >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
+              {l.label}
+            </Link>
+          ))}
+          <a
+            href={profile.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-1 hidden rounded-md border border-rule px-3 py-1.5 text-sm text-ink transition-colors hover:border-ink sm:inline-block"
+          >
+            Resume
+          </a>
+          <ThemeToggle />
         </div>
-      </div>
-
-      {/* Mobile navigation */}
-      {isOpen && (
-        <div className="md:hidden">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 border-t border-border">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className={`block px-3 py-2 text-base font-medium transition-colors ${
-                  pathname === item.href
-                    ? "text-primary bg-primary/10"
-                    : "text-muted-foreground hover:text-primary"
-                }`}
-                onClick={() => setIsOpen(false)}
-              >
-                {item.name}
-              </Link>
-            ))}
-            
-            {/* Mobile social links */}
-            <div className="flex items-center justify-center space-x-4 pt-4 border-t border-border mt-4">
-              <a
-                href="https://github.com/heniEl10"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 text-muted-foreground hover:text-primary transition-colors"
-              >
-                <Github size={20} />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/elkhalfihani"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 text-muted-foreground hover:text-primary transition-colors"
-              >
-                <Linkedin size={20} />
-              </a>
-              <a
-                href="mailto:elkhalfihani10@gmail.com"
-                className="p-2 text-muted-foreground hover:text-primary transition-colors"
-              >
-                <Mail size={20} />
-              </a>
-            </div>
-            
-            {/* Mobile dark mode button - positioned at the end */}
-            <div className="flex items-center justify-center pt-4 border-t border-border mt-4">
-              <button
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className="p-2 text-muted-foreground hover:text-primary transition-colors cursor-pointer"
-                aria-label="Toggle dark mode"
-              >
-                {theme === "dark" ? (
-                  <Sun size={20} className="transition-all" />
-                ) : (
-                  <Moon size={20} className="transition-all" />
-                )}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </nav>
+      </nav>
+    </header>
   );
 }

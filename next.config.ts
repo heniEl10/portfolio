@@ -1,27 +1,12 @@
 import type { NextConfig } from "next";
-import createMDX from '@next/mdx'
 
 const nextConfig: NextConfig = {
-  pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
-  experimental: {
-    mdxRs: true,
-  },
-  outputFileTracingRoot: __dirname,
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**',
-      },
-    ],
+  async redirects() {
+    return [
+      { source: "/work", destination: "/#work", permanent: true },
+      { source: "/contact", destination: "/#contact", permanent: true },
+    ];
   },
 };
 
-const withMDX = createMDX({
-  options: {
-    remarkPlugins: [],
-    rehypePlugins: [],
-  },
-})
-
-export default withMDX(nextConfig);
+export default nextConfig;

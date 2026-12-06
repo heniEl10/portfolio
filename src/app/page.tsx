@@ -1,129 +1,158 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Download, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { profile, projects, experience, capabilities } from "@/content/site";
 
 export default function Home() {
+  const featured = projects.filter((p) => p.featured);
+  const more = projects.filter((p) => !p.featured);
+
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto text-center space-y-8">
-        {/* Profile Image */}
-        <div className="relative mx-auto w-32 h-32 sm:w-40 sm:h-40">
-          <Image
-            src="/images/IMG_4054.jpg"
-            alt="Hani El Khalfi"
-            width={160}
-            height={160}
-            className="rounded-full border-4 border-gray-200 dark:border-gray-700 shadow-lg object-cover"
-            priority
-          />
-        </div>
-
-        {/* Hero Content */}
-        <div className="space-y-6">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground">
-            Hani El Khalfi
+    <div className="mx-auto max-w-5xl px-5 sm:px-8">
+      {/* ---------- Hero ---------- */}
+      <section className="fade-up grid gap-10 pb-20 pt-16 sm:pt-24 md:grid-cols-[1fr_auto] md:items-end">
+        <div>
+          <p className="eyebrow">{profile.role}</p>
+          <h1 className="mt-5 max-w-3xl font-serif text-4xl leading-[1.08] tracking-tight sm:text-6xl">
+            {profile.headline}
           </h1>
-          
-          <h2 className="text-xl sm:text-2xl lg:text-3xl font-medium text-muted-foreground">
-            Full-Stack Developer & Data Scientist
-          </h2>
-          
-          <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Shipped 4+ web apps (1,200+ users) and built ML pipelines that cut processing time by 70%.
-          </p>
-        </div>
-
-        {/* Key Points */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 py-8">
-          <div className="space-y-2">
-            <div className="text-2xl font-bold text-primary">4+</div>
-            <p className="text-sm text-muted-foreground">
-              Deployed web apps used by 1,200+ users
-            </p>
-          </div>
-          
-          <div className="space-y-2">
-            <div className="text-2xl font-bold text-primary">70%</div>
-            <p className="text-sm text-muted-foreground">
-              Processing time reduction with ML pipelines
-            </p>
-          </div>
-          
-          <div className="space-y-2">
-            <div className="text-2xl font-bold text-primary">Full-Stack</div>
-            <p className="text-sm text-muted-foreground">
-              Angular/React • Spring Boot/Node • Docker • SQL/Mongo
-            </p>
-          </div>
-        </div>
-
-        {/* Tech Stack Highlights */}
-        <div className="flex flex-wrap justify-center gap-3 py-6">
-          {[
-            "Angular", "React", "Spring Boot", "Node.js", 
-            "TensorFlow", "Docker", "MongoDB", "MySQL"
-          ].map((tech) => (
-            <span 
-              key={tech}
-              className="px-3 py-1 text-sm bg-muted text-muted-foreground rounded-full"
+          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-ink-soft">{profile.intro}</p>
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <Link
+              href="#work"
+              className="rounded-md bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-opacity hover:opacity-85"
             >
-              {tech}
+              See the work
+            </Link>
+            <a
+              href={`mailto:${profile.email}`}
+              className="rounded-md border border-rule px-5 py-2.5 text-sm font-medium transition-colors hover:border-ink"
+            >
+              Get in touch
+            </a>
+            <span className="flex items-center gap-2 pl-1 text-sm text-muted">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+              {profile.availability}
             </span>
+          </div>
+        </div>
+        <Image
+          src="/images/IMG_4054.jpg"
+          alt={profile.name}
+          width={176}
+          height={176}
+          priority
+          className="hidden h-44 w-44 rounded-full object-cover grayscale-[20%] md:block"
+        />
+      </section>
+
+      {/* ---------- Selected work ---------- */}
+      <section id="work" className="scroll-mt-20 border-t border-rule py-16">
+        <div className="flex items-baseline justify-between">
+          <h2 className="font-serif text-3xl tracking-tight">Selected work</h2>
+          <span className="eyebrow">Case studies</span>
+        </div>
+        <ol className="mt-8">
+          {featured.map((p, i) => (
+            <li key={p.slug} className="border-b border-rule last:border-b-0">
+              <Link href={`/work/${p.slug}`} className="group grid gap-3 py-8 sm:grid-cols-[3rem_1fr_auto] sm:gap-6">
+                <span className="font-mono text-sm text-muted">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <p className="eyebrow text-accent">{p.kicker}</p>
+                  <h3 className="mt-2 font-serif text-2xl tracking-tight group-hover:text-accent sm:text-[1.7rem]">
+                    {p.title}
+                  </h3>
+                  <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">{p.summary}</p>
+                  <p className="mt-4 font-mono text-xs text-muted">{p.stack.join(" · ")}</p>
+                </div>
+                <div className="flex items-start gap-2 text-sm text-muted sm:flex-col sm:items-end">
+                  <span>{p.org}</span>
+                  <span className="hidden sm:inline">{p.period}</span>
+                  <ArrowUpRight
+                    size={20}
+                    className="mt-auto text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+                  />
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ol>
+
+        <h3 className="eyebrow mt-14">More projects</h3>
+        <div className="mt-5 grid gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-2">
+          {more.map((p) => (
+            <Link key={p.slug} href={`/work/${p.slug}`} className="group bg-paper p-6 transition-colors hover:bg-surface">
+              <div className="flex items-start justify-between gap-4">
+                <h4 className="font-medium group-hover:text-accent">{p.title}</h4>
+                <span className="shrink-0 font-mono text-xs text-muted">{p.period}</span>
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{p.summary}</p>
+              <p className="mt-3 font-mono text-[11px] text-muted">{p.stack.join(" · ")}</p>
+            </Link>
+          ))}
+          {more.length % 2 === 1 && (
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="group hidden flex-col justify-between bg-paper p-6 transition-colors hover:bg-surface sm:flex">
+              <p className="eyebrow">Open source</p>
+              <p className="mt-6 flex items-center gap-1.5 font-medium group-hover:text-accent">
+                More on GitHub <ArrowUpRight size={16} />
+              </p>
+            </a>
+          )}
+        </div>
+      </section>
+
+      {/* ---------- Capabilities ---------- */}
+      <section className="border-t border-rule py-16">
+        <h2 className="font-serif text-3xl tracking-tight">What I bring</h2>
+        <div className="mt-8 grid gap-10 sm:grid-cols-3">
+          {capabilities.map((c) => (
+            <div key={c.title}>
+              <h3 className="eyebrow text-ink">{c.title}</h3>
+              <ul className="mt-4 space-y-2 text-sm leading-relaxed text-ink-soft">
+                {c.items.map((it) => (
+                  <li key={it}>{it}</li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
+      </section>
 
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8">
-          <Link
-            href="/work"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors"
-          >
-            View Projects
-            <ArrowRight size={16} />
-          </Link>
-          
-          <a
-            href="/resume/Hani_El_Khalfi_ang.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 border border-border text-foreground font-medium rounded-lg hover:bg-muted transition-colors"
-          >
-            Download CV
-            <Download size={16} />
+      {/* ---------- Experience ---------- */}
+      <section id="experience" className="scroll-mt-20 border-t border-rule py-16">
+        <div className="flex items-baseline justify-between">
+          <h2 className="font-serif text-3xl tracking-tight">Experience</h2>
+          <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="link-underline text-sm text-muted hover:text-ink">
+            Full resume (PDF)
           </a>
         </div>
+        <ol className="mt-8 space-y-0">
+          {experience.map((e) => (
+            <li key={e.role + e.period} className="grid gap-1 border-b border-rule py-6 last:border-b-0 sm:grid-cols-[11rem_1fr] sm:gap-8">
+              <span className="font-mono text-xs leading-6 text-muted">{e.period}</span>
+              <div>
+                <p className="font-medium">
+                  {e.role} <span className="text-muted">· {e.org}</span>
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-ink-soft">{e.note}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-        {/* Quick Contact */}
-        <div className="flex justify-center items-center gap-6 pt-8 border-t border-border">
-          <a
-            href="mailto:elkhalfihani10@gmail.com"
-            className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
-          >
-            <Mail size={20} />
-            <span className="hidden sm:inline">Email</span>
-          </a>
-          
-          <a
-            href="https://github.com/heniEl10"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
-          >
-            <Github size={20} />
-            <span className="hidden sm:inline">GitHub</span>
-          </a>
-          
-          <a
-            href="https://www.linkedin.com/in/elkhalfihani"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
-          >
-            <Linkedin size={20} />
-            <span className="hidden sm:inline">LinkedIn</span>
-          </a>
+      {/* ---------- Contact ---------- */}
+      <section id="contact" className="scroll-mt-20 border-t border-rule py-20">
+        <p className="eyebrow">Contact</p>
+        <h2 className="mt-4 max-w-2xl font-serif text-3xl leading-tight tracking-tight sm:text-4xl">
+          Building something where the money has to add up? Let&apos;s talk.
+        </h2>
+        <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-lg">
+          <a href={`mailto:${profile.email}`} className="link-underline text-accent">{profile.email}</a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="link-underline">LinkedIn</a>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" className="link-underline">GitHub</a>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
