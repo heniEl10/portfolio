@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/newsreader";
+import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { ThemeProvider } from "./providers";
-import { sans, serif, mono } from "./fonts";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { profile } from "@/content/site";
@@ -31,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
+    <html lang="en" suppressHydrationWarning>
       <body className="min-h-screen bg-paper font-sans text-ink antialiased">
         <ThemeProvider>
           <div className="flex min-h-screen flex-col">
