@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { getContent, localePath, person, type Lang } from "@/content/site";
+import { LiveLedger } from "@/components/LiveLedger";
+import { PaymentAnatomy } from "@/components/PaymentAnatomy";
 
 export function HomePage({ lang }: { lang: Lang }) {
   const { ui, profile, projects, experience, capabilities } = getContent(lang);
@@ -108,6 +110,25 @@ export function HomePage({ lang }: { lang: Lang }) {
               </p>
             </a>
           )}
+        </div>
+      </section>
+
+      {/* ---------- System in motion ---------- */}
+      <section className="border-t border-rule py-16">
+        <h2 className="font-serif text-3xl tracking-tight">{t.motionTitle}</h2>
+        <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">{t.motionText}</p>
+        <div className="mt-8">
+          <LiveLedger t={ui.ledger} locale={lang === "fr" ? "fr-FR" : "en-GB"} />
+        </div>
+      </section>
+
+      {/* ---------- Anatomy of a payment ---------- */}
+      <section className="border-t border-rule py-16">
+        <p className="eyebrow text-accent">{ui.anatomy.eyebrow}</p>
+        <h2 className="mt-2 font-serif text-3xl tracking-tight">{ui.anatomy.title}</h2>
+        <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">{ui.anatomy.intro}</p>
+        <div className="mt-8">
+          <PaymentAnatomy t={ui.anatomy} />
         </div>
       </section>
 

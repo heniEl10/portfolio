@@ -3,7 +3,10 @@
 Personal site of Hani El Khalfi, backend engineer (payments & fintech APIs).
 
 ## Stack
-Next.js 15 (App Router, static) · React 19 · TypeScript · Tailwind CSS 4 · next-themes · lucide-react
+Next.js 16 (App Router, static) · React 19 · Three.js / React Three Fiber · TypeScript · Tailwind CSS 4 · next-themes · lucide-react
+
+## The 3D ride
+The homepage opens with an interactive 3D neighborhood (`src/ride/`, React Three Fiber): ride a scooter, check in at each shop to open a project. Layout lives in `src/ride/world.ts`. Add `?debug` to the URL to expose `window.__rideGo(x, z)` for automated tests.
 
 ## Editing content
 All text lives in `src/content/site.ts`: profile, projects (case studies), experience, skills, education.
@@ -18,4 +21,3 @@ npm run dev     # http://localhost:3000
 npm run build
 ```
 
-Images and PDFs are stored with Git LFS (`.gitattributes`); enable LFS in the Vercel project settings.
