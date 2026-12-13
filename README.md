@@ -1,4 +1,4 @@
-# hani-el-khalfi.vercel.app
+# elkhalfihani.me
 
 Personal site of Hani El Khalfi, backend engineer (payments & fintech APIs).
 

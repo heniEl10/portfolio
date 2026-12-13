@@ -34,7 +34,7 @@ export const person = {
   github: "https://github.com/heniEl10",
   linkedin: "https://www.linkedin.com/in/elkhalfihani",
   resume: "/resume/Hani_El_Khalfi_Resume.pdf",
-  site: "https://hani-el-khalfi.vercel.app",
+  site: "https://www.elkhalfihani.me",
   photo: "/images/IMG_4054.jpg",
 };
 
